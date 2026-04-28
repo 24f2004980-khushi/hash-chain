@@ -1,0 +1,25 @@
+name: Secret Hash Chain
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Generate hash 6ec282bd
+        run: |
+          VALUE="${{ secrets.MY_SECRET }}github-verified"
+          HASH=$(echo -n "$VALUE" | sha256sum | awk '{print $1}' | cut -c1-10)
+          echo $HASH > verify.txt
+
+      - name: Upload artifact 6ec282bd
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-hash-6ec282bd
+          path: verify.txt
